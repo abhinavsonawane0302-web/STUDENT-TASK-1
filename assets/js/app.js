@@ -26,14 +26,14 @@ const table =document.getElementById("table")
 
 
 
- let stdinfo = JSON.parse(localStorage.getItem("stdarr"))
+ let stdinfo = JSON.parse(localStorage.getItem("stdarr")) || []
 
 function readstd(arr){
     let result = ` `;
    
-    arr.forEach((ele , i) => {
+    arr.forEach((ele, i) => {
 
-        result += `    <tr id="${ele.id}">
+        result += `    <tr id=${ele.id}>
 
                                 <td>${i + 1}</td>
                                 <td>${ele.fName}</td>
@@ -44,7 +44,7 @@ function readstd(arr){
                                     <i onclick ="onedit(this)" class="fa-regular fa-pen-to-square justify-content-between fa-2x text-primary" role="button"></i>
                                 </td>    
                                 <td>
-                                    <i onclick ="ondelete(this)" class="fa-solid fa-trash-arrow-up justify-content-between fa-2x text-danger" role="button"></i>
+                                    <i onclick ="ondelete(this)" class="fa-solid fa-trash-arrow-up justify-content-between fa-2x text-danger remove" role="button"></i>
                                 </td>
 
 
@@ -99,7 +99,7 @@ function oncreate(ele){
                                     <i onclick ="onedit(this)" class="fa-regular fa-pen-to-square justify-content-between fa-2x text-primary" role="button"></i>
                                 </td>    
                                 <td>
-                                    <i onclick ="ondelete(this)" class="fa-solid fa-trash-arrow-up justify-content-between fa-2x text-danger" role="button"></i>
+                                    <i onclick ="ondelete(this)" class="fa-solid fa-trash-arrow-up justify-content-between fa-2x text-danger remove" role="button"></i>
                                 </td>
 
 
@@ -108,6 +108,13 @@ function oncreate(ele){
               `
 
         table.append(creTr)
+
+    Swal.fire({
+        title:`Student Added`,
+        icon:`success`,
+        timer:1000
+    })
+
 }
 
 
@@ -128,6 +135,17 @@ function onedit(ele){
     updatestd.classList.remove("d-none")
 
     updatestd.setAttribute("data-edit-id", Editid)
+    
+    
+
+    document.querySelectorAll('.remove').forEach(ele=>{  
+              //  ele.disabled=true; this proprty runs only on button 
+                ele.style.pointerEvents = "none"; 
+                ele.style.opacity="0.5"
+     })
+
+
+    
 
 }
 
@@ -158,6 +176,22 @@ function onupdate (){
     addStd.classList.remove("d-none")
 
      stdForm.reset()
+     
+        document.querySelectorAll('.remove').forEach(ele=>{  
+                // ele.disabled=false; this proprty runon only button 
+               ele.style.pointerEvents = 'auto' ;
+               ele.style.opacity = '1' ;
+         
+
+
+     })
+
+     
+    Swal.fire({
+        title:`Student Update Successfully`,
+        icon:`success`,
+        timer:1000
+    })
 
 }
 
@@ -186,9 +220,17 @@ function ondelete(ele){
 
        
 
-        }   
+   }   
 
-       }
+     Swal.fire({
+        title:`Student Delete Successfully`,
+        icon:`success`,
+        timer:1000
+    })
+
+
+
+}
 
     
 

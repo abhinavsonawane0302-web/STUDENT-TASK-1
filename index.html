@@ -9,20 +9,21 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
         integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="./assets/css/style.css">    
     <title>STUDENT TASK 1</title>
 </head>
 
 <body>
 
-    <h1 class=" mt-5 text-center bg-danger">STUDENT TASK WITH LOCAL STORAGE</h1>
+    <h1 class=" p-4  text-center bg-danger text-white"><i class="fa-solid fa-graduation-cap fa-2x"></i>STUDENT TASK WITH LOCAL STORAGE</h1>
 
     <section>
         <div class="container mt-5">
             <div class="row">
-                <div class="col-md-6">
+                <div class="col-md-8 offset-2 mb-4">
                     <div class="card">
                         <div class="card-body">
-                            <form id="stdForm" class="">
+                            <form id="stdForm" >
 
                                 <div class="form-group">
 
@@ -64,16 +65,16 @@
                     </div>
                 </div>
 
-                <div class="col-md-6">
+                <div class="col-md-12">
                     <table class="table table-bordered">
 
-                        <thead class="thead-dark">
+                        <thead class="thead-dark" id="">
 
                             <tr>
 
                                 <th>Sr.no</th>
-                                <th>F Name</th>
-                                <th>L Name</th>
+                                <th>First Name</th>
+                                <th>Last Name</th>
                                 <th>Email</th>
                                 <th>Contact No</th>
                                 <th class="text-primary">Edit</th>
@@ -113,7 +114,7 @@
     </section>
 
 
-
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="./assets/js/app.js"></script>
 
 </body>
