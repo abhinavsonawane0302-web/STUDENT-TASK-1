@@ -7,7 +7,7 @@ const stdContact =document.getElementById("stdContact")
 const addStd =document.getElementById("addStd")
 const updatestd =document.getElementById("updatestd")
 const table =document.getElementById("table")
-
+const heading =document.getElementById("heading")
 
 // let stdarr =[
 //        {
@@ -29,6 +29,14 @@ const table =document.getElementById("table")
  let stdinfo = JSON.parse(localStorage.getItem("stdarr")) || []
 
 function readstd(arr){
+
+    if (stdinfo.length === 0) {
+
+        heading.classList.add("d-none")
+        
+    }
+
+
     let result = ` `;
    
     arr.forEach((ele, i) => {
@@ -81,7 +89,7 @@ function oncreate(ele){
 
     localStorage.setItem("stdarr" , JSON.stringify(stdinfo))
 
-
+    heading.classList.remove("d-none")
 
     let creTr =document.createElement("tr")
     creTr.id = stdobj.id
@@ -216,7 +224,7 @@ function ondelete(ele){
            e.innerText = i + 1
         })
         
-          
+       readstd(stdinfo)   
 
        
 
